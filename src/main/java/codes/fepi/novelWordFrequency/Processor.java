@@ -59,7 +59,7 @@ public class Processor {
                 throw new IllegalStateException("Did not detect chapter " + (chapter + 1) + " but instead got chapter " + newChapter);
             }
             chapter = newChapter;
-            System.out.println("New Chapter " + chapter);
+            System.out.println("Reading Chapter " + chapter);
         }
     }
 }

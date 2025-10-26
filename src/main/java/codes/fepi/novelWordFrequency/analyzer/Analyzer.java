@@ -11,10 +11,10 @@ import java.util.concurrent.atomic.AtomicInteger;
 
 public class Analyzer {
 
-    private final Map<WordTuple, TupleData> tupleCountMap = new HashMap<>(); // todo needs chapter ref
+    private final Map<WordTuple, TupleData> tupleCountMap = new HashMap<>();
 
     public void analyzeSequence(final List<String> wordSequence, int chapter) {
-        //final String newestWord = wordSequence.getLast();
+        // newest word is the last element, that's why we go backwards
         final List<String> workingTuple = new ArrayList<>(wordSequence.size());
         for (int i = wordSequence.size() - 1; i >= 0; i--) {
             workingTuple.add(wordSequence.get(i));
@@ -26,7 +26,7 @@ public class Analyzer {
     public void printOverview() {
         final Map<Integer, Map.Entry<WordTuple, TupleData>> frequencyMap = new TreeMap<>(Comparator.reverseOrder());
         for (Map.Entry<WordTuple, TupleData> entry : tupleCountMap.entrySet()) {
-            if (entry.getKey().toString().contains("tingen")) {
+            if (entry.getKey().toString().contains("sample")) {
                 frequencyMap.put(entry.getValue().getTotalCount(), entry);
             }
         }
@@ -51,7 +51,7 @@ public class Analyzer {
             }
             writer.newLine();
             for (var integerListEntry : groupedByWordCount.entrySet()) {
-                System.out.println(integerListEntry.getKey() + " length");
+                System.out.println("exporting sequences with length " + integerListEntry.getKey());
                 final List<Map.Entry<WordTuple, TupleData>> rankedTuples = integerListEntry.getValue().stream()
                         .sorted(Comparator.<Map.Entry<WordTuple, TupleData>, Integer>comparing(entry -> entry.getValue().getTotalCount()).reversed())
                         .toList();

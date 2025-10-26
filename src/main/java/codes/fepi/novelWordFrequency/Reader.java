@@ -21,7 +21,6 @@ public class Reader {
             String line = bufferedReader.readLine();
             while (line != null) {
                 if (!line.isBlank()) {
-                    //System.out.println("read line " + lineCount++);
                     processor.processLine(line);
                 }
                 line = bufferedReader.readLine();

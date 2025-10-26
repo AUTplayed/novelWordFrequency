@@ -7,7 +7,7 @@ public class WordTuple {
     private final List<String> words;
 
     public WordTuple(List<String> words) {
-        this.words = words;
+        this.words = Objects.requireNonNull(words);
     }
 
     public List<String> getWords() {
